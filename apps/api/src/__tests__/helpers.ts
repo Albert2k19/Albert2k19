@@ -39,11 +39,14 @@ export async function setup(opts: LocalRuntimeOptions = {}) {
     return { status: res.status, json, headers: res.headers };
   }
 
-  async function signUp(email: string, name = "Sari Pengguna") {
+  async function signUp(email: string, name = "Sari Pengguna", opts: { consent?: boolean } = {}) {
     const res = await call("/api/auth/sign-up/email", { body: { email, password: "rahasia123", name } });
     if (res.status !== 200) throw new Error(`sign-up gagal: ${res.status} ${JSON.stringify(res.json)}`);
     const token = res.headers.get("set-auth-token");
     if (!token) throw new Error("token tidak ada");
+    if (opts.consent !== false) {
+      await call("/v1/me/consent", { token, body: { photoProcessing: true, ageConfirmed: true } });
+    }
     const me = await call("/v1/me", { token });
     return { token, id: me.json.id as string, me: me.json };
   }

@@ -40,7 +40,7 @@ import {
 } from "../services/items";
 import { generateOutfits } from "../services/outfits";
 import { deleteEntry, getWeek, suggestForDay, upsertEntry } from "../services/planner";
-import { effectivePlan, ensureProfile, getUser } from "../services/profile";
+import { effectivePlan, ensureProfile, getUser, requireConsent } from "../services/profile";
 import {
   COUNTER,
   assertWardrobeCapacity,
@@ -140,6 +140,7 @@ v1Routes.post(
     const body = c.req.valid("json");
     const photo = parseDataUrl(body.photo);
     const profile = await ensureProfile(deps, userId);
+    requireConsent(profile);
     if (body.galleryScanId) {
       // Foto dari sesi pindai galeri: dibatasi jumlah foto per pindai, bukan batas upload harian
       const session = await getCounter(deps.db, userId, "gallery_session", body.galleryScanId);
@@ -163,6 +164,7 @@ v1Routes.post("/gallery-scans", validate("json", z.object({ count: z.number().in
   const deps = c.get("deps");
   const userId = c.get("userId");
   const profile = await ensureProfile(deps, userId);
+  requireConsent(profile);
   const { count } = c.req.valid("json");
   await consumeGalleryScan(deps, profile, count);
   const scanId = newId("gsc");

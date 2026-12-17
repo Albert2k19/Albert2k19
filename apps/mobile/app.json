@@ -1,17 +1,25 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "Moodis",
+    "slug": "moodis",
+    "scheme": "moodis",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "backgroundColor": "#F8F4ED",
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "id.moodis.app",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "id.moodis.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#1D1914",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -19,7 +27,31 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        { "backgroundColor": "#1D1914", "image": "./assets/splash-icon.png", "imageWidth": 160 }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Moodis memakai foto untuk avatar, lemari digital, dan scan outfit.",
+          "cameraPermission": "Moodis memakai kamera untuk memotret baju dan membuat avatar."
+        }
+      ],
+      ["expo-notifications", { "color": "#1D1914" }]
+    ],
+    "experiments": {
+      "typedRoutes": false
     }
   }
 }

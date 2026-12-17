@@ -12,7 +12,7 @@ import { tagsToText } from "../ai/mock";
 import type { Deps } from "../deps";
 import { searchSimilar, toItemDTO, toItemDTOs, getItemsByIds } from "./items";
 import { tracked } from "./ledger";
-import { ensureProfile } from "./profile";
+import { ensureProfile, requireConsent } from "./profile";
 import { COUNTER, consumeDaily } from "./quota";
 
 /** Jarak kosinus maksimum agar item lemari dianggap "sudah punya". */
@@ -28,6 +28,7 @@ interface StoredDetection {
 
 export async function scanScreenshot(deps: Deps, userId: string, image: Blobish): Promise<ScanResultDTO> {
   const profile = await ensureProfile(deps, userId);
+  requireConsent(profile);
   await consumeDaily(deps, profile, COUNTER.scanOutfit);
 
   const id = newId("scn");

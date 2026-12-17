@@ -30,7 +30,15 @@ describe("auth & profil", () => {
   });
 
   it("wajib persetujuan sebelum avatar dibuat (UU PDP)", async () => {
-    const u = await t.signUp("consent@contoh.id");
+    const u = await t.signUp("consent@contoh.id", undefined, { consent: false });
+    for (const [path, body] of [
+      ["/v1/items", { photo: pngDataUrl(2) }],
+      ["/v1/scan", { screenshot: pngDataUrl(3) }],
+      ["/v1/gallery-scans", { count: 2 }],
+    ] as const) {
+      const blocked = await t.call(path, { token: u.token, body });
+      expect(blocked.status).toBe(412);
+    }
     const r = await t.call("/v1/avatar", { token: u.token, body: { photo: pngDataUrl(1) } });
     expect(r.status).toBe(412);
     expect(r.json.error.code).toBe("CONSENT_REQUIRED");
