@@ -1,0 +1,21 @@
+{
+  "name": "moodis",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "dev:api": "pnpm --filter @moodis/api dev:local",
+    "dev:mobile": "pnpm --filter @moodis/mobile start"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd"
+    ]
+  }
+}

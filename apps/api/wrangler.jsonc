@@ -1,0 +1,35 @@
+{
+  // Konfigurasi Cloudflare Workers untuk API Moodis.
+  // Rahasia diisi dengan: npx wrangler secret put <NAMA>
+  //   BETTER_AUTH_SECRET, MEDIA_SIGNING_SECRET, ADMIN_TOKEN, REVENUECAT_WEBHOOK_AUTH,
+  //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, APPLE_CLIENT_ID, APPLE_CLIENT_SECRET,
+  //   GEMINI_API_KEY, FAL_KEY, MODAL_TOKEN, SHOPEE_APP_ID, SHOPEE_SECRET, EXPO_ACCESS_TOKEN
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "moodis-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "AI_MODE": "live",
+    "BETTER_AUTH_URL": "https://api.moodis.id",
+    "PUBLIC_API_URL": "https://api.moodis.id",
+    "GO_URL": "https://go.moodis.id",
+    "APPLE_APP_BUNDLE_IDENTIFIER": "id.moodis.app",
+    "GEMINI_MODEL": "gemini-3.1-flash-lite",
+    "MODAL_VISION_URL": "https://GANTI--moodis-vision-web.modal.run"
+  },
+  "routes": [
+    { "pattern": "api.moodis.id", "custom_domain": true },
+    { "pattern": "go.moodis.id", "custom_domain": true }
+  ],
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "GANTI_DENGAN_ID_HYPERDRIVE" }],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "moodis-media" }],
+  "queues": {
+    "producers": [{ "binding": "JOBS", "queue": "moodis-jobs" }],
+    "consumers": [{ "queue": "moodis-jobs", "max_batch_size": 5, "max_retries": 3, "dead_letter_queue": "moodis-jobs-dlq" }]
+  },
+  // Sinkron katalog Shopee setiap hari 02.00 WIB (19.00 UTC)
+  "triggers": { "crons": ["0 19 * * *"] }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.turbo/
+.expo/
+.wrangler/
+web-build/
+*.log
+.env
+.env.local
+.dev.vars
+apps/api/.data/
+coverage/
